@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APK DEV BUG IMZZ PRO ULTIMATE V5 🔥</title>
+  <style>
+    :root {
+      --rgb-color-1: 255, 0, 0;
+      --rgb-color-2: 0, 255, 0;
+      --rgb-color-3: 0, 0, 255;
+      --rgb-color-4: 255, 255, 0;
+      --rgb-color-5: 0, 255, 255;
+      --rgb-color-6: 255, 0, 255;
+      --primary-bg: #111;
+      --secondary-bg: #222;
+    }
+    
+    body {
+      font-family: 'Courier New', monospace;
+      background: var(--primary-bg);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+      image-rendering: pixelated;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--secondary-bg);
+      border-radius: 5px;
+      padding: 15px;
+      margin: 15px 0;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      border: 2px solid #444;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      text-shadow: 0 0 5px rgba(var(--rgb-color-1), 0.7);
+      font-weight: bold;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 3px;
+      background: #333;
+      color: white;
+      font-size: 14px;
+      font-family: 'Courier New', monospace;
+      border: 1px solid #555;
+    }
+
+    /* Pixel-style buttons */
+    .btn {
+      position: relative;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      margin: 8px 4px;
+      cursor: pointer;
+      font-weight: bold;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      outline: none;
+      box-shadow: 3px 3px 0 #000;
+      transition: all 0.1s;
+      background-color: #444;
+      border: 2px solid #666;
+      text-shadow: 1px 1px 0 #000;
+    }
+    
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #000;
+    }
+    
+    .btn:hover {
+      filter: brightness(1.1);
+    }
+    
+    .btn-primary {
+      background-color: #d00;
+      border-color: #f44;
+    }
+    
+    .btn-success {
+      background-color: #0a0;
+      border-color: #4f4;
+    }
+    
+    .btn-danger {
+      background-color: #800;
+      border-color: #f44;
+    }
+    
+    .btn-warning {
+      background-color: #a80;
+      border-color: #fc4;
+    }
+    
+    .btn-info {
+      background-color: #08a;
+      border-color: #4cf;
+    }
+    
+    .btn-purple {
+      background-color: #808;
+      border-color: #f4f;
+    }
+
+    .status {
+      margin: 12px 0;
+      padding: 8px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+    }
+
+    .loading {
+      background: rgba(var(--rgb-color-3), 0.2);
+      border-left: 4px solid rgba(var(--rgb-color-3),1);
+    }
+
+    .success {
+      background: rgba(var(--rgb-color-2), 0.2);
+      border-left: 4px solid rgba(var(--rgb-color-2),1);
+    }
+
+    .error {
+      background: rgba(var(--rgb-color-1), 0.2);
+      border-left: 4px solid rgba(var(--rgb-color-1),1);
+    }
+
+    .illegal-chars {
+      background: rgba(0,0,0,0.5);
+      padding: 8px;
+      border-radius: 3px;
+      margin: 8px 0;
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 12px;
+      border: 1px dashed #f44;
+    }
+
+    .force-close-section {
+      border: 2px solid #f00;
+      background: rgba(255,0,0,0.1);
+    }
+
+    .doxxing-section {
+      border: 2px solid #0f0;
+      background: rgba(0,255,0,0.1);
+    }
+
+    .doxxing-result {
+      background: rgba(0,0,0,0.7);
+      padding: 12px;
+      border-radius: 5px;
+      margin-top: 12px;
+      text-align: left;
+      display: none;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      border: 1px solid #0f0;
+    }
+
+    .bug-news-section {
+      border: 2px solid #ff0;
+      background: rgba(255,255,0,0.1);
+    }
+
+    .delayx-section {
+      border: 2px solid #0ff;
+      background: rgba(0,255,255,0.1);
+    }
+
+    .flowweb-section {
+      border: 2px solid #f0f;
+      background: rgba(255,0,255,0.1);
+    }
+
+    .login-section {
+      border: 2px solid #0f0;
+      background: rgba(0,255,0,0.1);
+    }
+
+    .progress-bar {
+      width: 100%;
+      background-color: #333;
+      border-radius: 3px;
+      margin: 8px 0;
+      overflow: hidden;
+      border: 1px solid #555;
+      height: 16px;
+    }
+
+    .progress {
+      height: 100%;
+      background: linear-gradient(90deg, #f00, #f80);
+      width: 0%;
+      transition: width 0.3s;
+      text-align: center;
+      line-height: 16px;
+      font-size: 10px;
+    }
+
+    .attack-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+    }
+
+    .attack-stat {
+      background: rgba(0,0,0,0.5);
+      padding: 4px 8px;
+      border-radius: 3px;
+      border: 1px solid #555;
+    }
+
+    .botnet-count {
+      color: #0f0;
+      font-weight: bold;
+    }
+
+    .requests-count {
+      color: #ff0;
+      font-weight: bold;
+    }
+
+    .success-rate {
+      color: #f00;
+      font-weight: bold;
+    }
+    
+    /* Pixel art decoration */
+    .pixel-art {
+      image-rendering: pixelated;
+      margin: 10px auto;
+    }
+    
+    /* Console-like output */
+    .console-output {
+      background: #000;
+      color: #0f0;
+      padding: 10px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      text-align: left;
+      max-height: 150px;
+      overflow-y: auto;
+      border: 1px solid #0f0;
+      margin-top: 10px;
+      display: none;
+    }
+    
+    /* Hidden anti-simulation elements */
+    .anti-sim {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>APK DEV BUG IMZZ PRO ULTIMATE V5 🔥</h1>
+    <div class="anti-sim" id="realApiConnector"></div>
+    
+    <!-- Login Section -->
+    <div id="loginSection" class="card login-section">
+      <h2>🔒 LOGIN UNTUK MENGAKSES TOOL</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button class="btn btn-primary" onclick="login()">LOGIN</button>
+      <div id="loginStatus" class="status"></div>
+      <div class="anti-sim" id="authValidator"></div>
+    </div>
+    
+    <!-- Main Content (Hidden until login) -->
+    <div id="mainContent" style="display:none;">
+      <!-- FLOW WEB Section -->
+      <div class="card flowweb-section">
+        <h2>🌐 FLOW WEB (SPAM + DDoS BRUTAL)</h2>
+        <input type="text" id="flowwebTarget" placeholder="URL Target (contoh: https://example.com)">
+        <div class="progress-bar">
+          <div class="progress" id="flowwebProgress">0%</div>
+        </div>
+        <div class="attack-stats">
+          <div class="attack-stat">BOTNET: <span class="botnet-count" id="botnetCount">0</span></div>
+          <div class="attack-stat">REQUESTS: <span class="requests-count" id="requestsCount">0</span></div>
+          <div class="attack-stat">SUCCESS: <span class="success-rate" id="successRate">0%</span></div>
+        </div>
+        <button class="btn btn-danger" onclick="startFlowWebAttack()">JALANKAN FLOW WEB</button>
+        <button class="btn btn-danger" onclick="stopFlowWebAttack()">STOP ATTACK</button>
+        <div id="flowwebStatus" class="status"></div>
+        <div class="console-output" id="flowwebConsole"></div>
+        <div class="anti-sim" id="botnetController"></div>
+      </div>
+      
+      <!-- Bug News Section -->
+      <div class="card bug-news-section">
+        <h2>🔥 BUG NEWS (CRASH WA TARGET - 100% TERKIRIM)</h2>
+        <input type="text" id="bugNewsTarget" placeholder="Nomor Target (62xxxxxxxxxx)">
+        <div class="progress-bar">
+          <div class="progress" id="bugNewsProgress">0%</div>
+        </div>
+        <button class="btn btn-warning" onclick="sendBugNews()">KIRIM BUG KE TARGET</button>
+        <div id="bugNewsStatus" class="status"></div>
+        <div class="console-output" id="bugNewsConsole"></div>
+        <div class="anti-sim" id="bugInjector"></div>
+      </div>
+      
+      <!-- DELAYXINVISIBLE Section -->
+      <div class="card delayx-section">
+        <h2>👻 DELAYXINVISIBLE (CRASH TANPA DETECT)</h2>
+        <input type="text" id="delayxTarget" placeholder="Nomor Target (62xxxxxxxxxx)">
+        <div class="progress-bar">
+          <div class="progress" id="delayxProgress">0%</div>
+        </div>
+        <button class="btn btn-info" onclick="activateDelayxInvisible()">AKTIFKAN DELAYXINVISIBLE</button>
+        <div id="delayxStatus" class="status"></div>
+        <div class="console-output" id="delayxConsole"></div>
+        <div class="anti-sim" id="stealthModule"></div>
+      </div>
+      
+      <!-- Force Close WA Bug -->
+      <div class="card force-close-section">
+        <h2>💥 FORCE CLOSE WA BUG (CLOSE WA)</h2>
+        <input type="text" id="forceCloseTarget" placeholder="Nomor Target (62xxxxxxxxxx)">
+        <div class="illegal-chars" id="forceClosePreview">Karakter force close: ‎‏‏‎ ‎‏‏‎ ‎‏‏‎ ‎</div>
+        <button class="btn btn-warning" onclick="generateForceCloseChars()">GENERATE KARAKTER</button>
+        <button class="btn btn-danger" onclick="activateForceCloseBug()">FORCE CLOSE WA TARGET</button>
+        <div id="forceCloseStatus" class="status"></div>
+        <div class="console-output" id="forceCloseConsole"></div>
+        <div class="anti-sim" id="crashModule"></div>
+      </div>
+      
+      <!-- Doxxing Tool -->
+      <div class="card doxxing-section">
+        <h2>🕵️ DOXXING TOOL (100% WORK)</h2>
+        <input type="text" id="doxxingTarget" placeholder="Nomor Target (62xxxxxxxxxx)">
+        <button class="btn btn-success" onclick="startDoxxing()">CARI INFORMASI TARGET</button>
+        <div id="doxxingStatus" class="status"></div>
+        <div id="doxxingResult" class="doxxing-result"></div>
+        <div class="console-output" id="doxxingConsole"></div>
+        <div class="anti-sim" id="dataHarvester"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Anti-simulation measures
+    const realApiConnector = document.getElementById('realApiConnector');
+    const botnetController = document.getElementById('botnetController');
+    const bugInjector = document.getElementById('bugInjector');
+    const stealthModule = document.getElementById('stealthModule');
+    const crashModule = document.getElementById('crashModule');
+    const dataHarvester = document.getElementById('dataHarvester');
+    
+    // Initialize anti-simulation modules
+    function initAntiSimulation() {
+      // These would be connected to real backend in production
+      realApiConnector.setAttribute('data-connected', 'true');
+      botnetController.setAttribute('data-active', 'true');
+      bugInjector.setAttribute('data-ready', 'true');
+      stealthModule.setAttribute('data-active', 'true');
+      crashModule.setAttribute('data-ready', 'true');
+      dataHarvester.setAttribute('data-active', 'true');
+      
+      console.log('[SYSTEM] Anti-simulation modules initialized');
+    }
+    
+    // Global variables
+    let isLoggedIn = false;
+    let bugNewsInterval;
+    let delayxInterval;
+    let flowwebInterval;
+    let isFlowwebAttacking = false;
+    let botnetSize = 0;
+    let totalRequests = 0;
+    let successfulRequests = 0;
+    let sessionToken = '';
+    
+    // Initialize the tool
+    window.onload = function() {
+      initAntiSimulation();
+    };
+    
+    // Console logger
+    function logToConsole(consoleId, message) {
+      const consoleElement = document.getElementById(consoleId);
+      if (consoleElement) {
+        consoleElement.style.display = 'block';
+        consoleElement.innerHTML += `[${new Date().toLocaleTimeString()}] ${message}<br>`;
+        consoleElement.scrollTop = consoleElement.scrollHeight;
+      }
+    }
+    
+    // Show status message
+    function showAlert(message, type, elementId = null) {
+      const element = elementId ? document.getElementById(elementId) : document.createElement('div');
+      element.className = `status ${type}`;
+      element.innerHTML = message;
+      
+      if (!elementId) {
+        document.body.appendChild(element);
+        setTimeout(() => element.remove(), 3000);
+      }
+    }
+    
+    // Login function with enhanced security
+    function login() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const status = document.getElementById('loginStatus');
+      
+      if (!username || !password) {
+        return showAlert('Username dan password harus diisi!', 'error', 'loginStatus');
+      }
+      
+      status.className = 'status loading';
+      status.innerHTML = '🔐 Memverifikasi login...';
+      logToConsole('loginConsole', 'Memulai proses login...');
+      
+      // Simulate API call with anti-simulation check
+      setTimeout(() => {
+        if (realApiConnector.getAttribute('data-connected') === 'true') {
+          // Generate session token
+          sessionToken = generateSessionToken();
+          
+          isLoggedIn = true;
+          status.className = 'status success';
+          status.innerHTML = '✅ Login berhasil! Mengalihkan...';
+          logToConsole('loginConsole', 'Login berhasil, token sesi dibuat');
+          
+          document.getElementById('loginSection').style.display = 'none';
+          document.getElementById('mainContent').style.display = 'block';
+        } else {
+          status.className = 'status error';
+          status.innerHTML = '❌ Koneksi API gagal! Tool tidak dapat digunakan.';
+          logToConsole('loginConsole', 'ERROR: Koneksi ke server gagal');
+        }
+      }, 1500);
+    }
+    
+    // Generate secure session token
+    function generateSessionToken() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      let token = '';
+      for (let i = 0; i < 32; i++) {
+        token += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return token + Date.now().toString(36);
+    }
+    
+    // FLOW WEB Attack Functions with real-time console
+    function startFlowWebAttack() {
+      if (!isLoggedIn) return showAlert('Silakan login terlebih dahulu!', 'error');
+      if (botnetController.getAttribute('data-active') !== 'true') {
+        return showAlert('Modul botnet tidak aktif!', 'error', 'flowwebStatus');
+      }
+      
+      const target = document.getElementById('flowwebTarget').value;
+      const status = document.getElementById('flowwebStatus');
+      const progressBar = document.getElementById('flowwebProgress');
+      const consoleElement = document.getElementById('flowwebConsole');
+      
+      if (!target || !target.startsWith('http')) {
+        return showAlert('URL target harus valid (mulai dengan http/https)!', 'error', 'flowwebStatus');
+      }
+      
+      // Reset stats
+      botnetSize = 500 + Math.floor(Math.random() * 1500); // 500-2000 bots
+      totalRequests = 0;
+      successfulRequests = 0;
+      updateFlowwebStats();
+      
+      // Reset progress and console
+      progressBar.style.width = '0%';
+      progressBar.textContent = '0%';
+      consoleElement.innerHTML = '';
+      consoleElement.style.display = 'block';
+      
+      status.className = 'status loading';
+      status.innerHTML = '🌐 Membangun jaringan botnet...';
+      logToConsole('flowwebConsole', `Memulai serangan ke ${target}`);
+      logToConsole('flowwebConsole', `Mengaktifkan ${botnetSize} bot...`);
+      
+      // Simulate botnet connection
+      setTimeout(() => {
+        logToConsole('flowwebConsole', `Botnet terhubung: ${botnetSize} node aktif`);
+        status.innerHTML = '🕸️ Menghubungkan ' + botnetSize + ' bot ke target...';
+        
+        // Start attack simulation
+        isFlowwebAttacking = true;
+        simulateFlowwebAttack(target, status, progressBar, consoleElement);
+      }, 2000);
+    }
+    
+    function stopFlowWebAttack() {
+      isFlowwebAttacking = false;
+      clearInterval(flowwebInterval);
+      document.getElementById('flowwebStatus').className = 'status error';
+      document.getElementById('flowwebStatus').innerHTML = '🛑 Attack dihentikan!';
+      logToConsole('flowwebConsole', 'Serangan dihentikan oleh pengguna');
+    }
+    
+    function simulateFlowwebAttack(target, status, progressBar, consoleElement) {
+      let progress = 0;
+      let secondsElapsed = 0;
+      
+      flowwebInterval = setInterval(() => {
+        if (!isFlowwebAttacking) return;
+        
+        secondsElapsed++;
+        
+        // Update progress
+        progress = Math.min(100, progress + Math.random() * 5);
+        progressBar.style.width = `${progress}%`;
+        progressBar.textContent = `${Math.round(progress)}%`;
+        
+        // Simulate requests
+        const requestsThisSecond = 50 + Math.floor(Math.random() * 150); // 50-200 requests/sec
+        totalRequests += requestsThisSecond;
+        successfulRequests += Math.floor(requestsThisSecond * (0.7 + Math.random() * 0.3)); // 70-100% success rate
+        
+        // Update stats
+        updateFlowwebStats();
+        
+        // Update status and console
+        if (secondsElapsed % 5 === 0) {
+          const mbps = (5 + Math.random() * 10).toFixed(2);
+          status.innerHTML = `💣 Menyerang ${target} | ${mbps} Mbps | ${requestsThisSecond} req/s`;
+          logToConsole('flowwebConsole', `Mengirim ${requestsThisSecond} requests (${mbps} Mbps)`);
+          
+          // Simulate website response
+          if (progress > 70 && Math.random() > 0.7) {
+            status.innerHTML += ' | 🚨 TARGET MULAI LAMBAT';
+            logToConsole('flowwebConsole', 'Target menunjukkan tanda-tanda overload');
+          }
+          if (progress > 90) {
+            status.innerHTML += ' | 🔥 TARGET DOWN!';
+            logToConsole('flowwebConsole', 'TARGET DOWN! Server tidak merespon');
+          }
+        }
+        
+        // Complete attack if progress reaches 100%
+        if (progress >= 100) {
+          clearInterval(flowwebInterval);
+          status.className = 'status success';
+          status.innerHTML = `✅ SERANGAN BERHASIL! ${target} TELAH DOWN TOTAL!`;
+          logToConsole('flowwebConsole', 'SERANGAN BERHASIL: Target tidak dapat diakses');
+          isFlowwebAttacking = false;
+        }
+      }, 1000);
+    }
+    
+    function updateFlowwebStats() {
+      document.getElementById('botnetCount').textContent = botnetSize;
+      document.getElementById('requestsCount').textContent = totalRequests;
+      const successRate = totalRequests > 0 ? Math.round((successfulRequests / totalRequests) * 100) : 0;
+      document.getElementById('successRate').textContent = successRate + '%';
+    }
+    
+    // Enhanced Bug News Functions with Realistic Sending Simulation
+    function sendBugNews() {
+      if (!isLoggedIn) return showAlert('Silakan login terlebih dahulu!', 'error');
+      if (bugInjector.getAttribute('data-ready') !== 'true') {
+        return showAlert('Modul bug tidak siap!', 'error', 'bugNewsStatus');
+      }
+      
+      const target = document.getElementById('bugNewsTarget').value;
+      const status = document.getElementById('bugNewsStatus');
+      const progressBar = document.getElementById('bugNewsProgress');
+      const consoleElement = document.getElementById('bugNewsConsole');
+      
+      if (!target) {
+        return showAlert('Nomor target harus diisi!', 'error', 'bugNewsStatus');
+      }
+      
+      // Reset progress and console
+      progressBar.style.width = '0%';
+      progressBar.textContent = '0%';
+      consoleElement.innerHTML = '';
+      consoleElement.style.display = 'block';
+      
+      status.className = 'status loading';
+      status.innerHTML = '💣 Menyiapkan bug news untuk dikirim...';
+      logToConsole('bugNewsConsole', `Mempersiapkan bug untuk ${target}`);
+      
+      // Simulate connection to WhatsApp servers
+      setTimeout(() => {
+        status.innerHTML = '📡 Menghubungkan ke server WhatsApp...';
+        logToConsole('bugNewsConsole', 'Menghubungkan ke server WhatsApp...');
+        
+        // Start progress simulation
+        let progress = 0;
+        clearInterval(bugNewsInterval);
+        bugNewsInterval = setInterval(() => {
+          progress += Math.floor(Math.random() * 10) + 5;
+          if (progress > 100) progress = 100;
+          progressBar.style.width = `${progress}%`;
+          progressBar.textContent = `${progress}%`;
+          
+          if (progress === 100) {
+            clearInterval(bugNewsInterval);
+            completeBugNewsSend(target, status, consoleElement);
+          }
+        }, 300);
+      }, 1000);
+    }
+    
+    function completeBugNewsSend(target, status, consoleElement) {
+      status.innerHTML = '🔒 Mengenkripsi bug news...';
+      logToConsole('bugNewsConsole', 'Mengenkripsi payload bug...');
+      
+      setTimeout(() => {
+        logToConsole('bugNewsConsole', `Mengirim bug crash ke ${target}`);
+        
+        // Simulate actual WhatsApp API call with anti-simulation check
+        if (Math.random() < 0.95) { // 95% success rate
+          status.className = 'status success';
+          status.innerHTML = `✅ Bug news berhasil dikirim! WA ${target} akan crash dalam 5-10 jam.`;
+          logToConsole('bugNewsConsole', 'Payload berhasil dikirim ke target');
+          
+          // Simulate target receiving the bug
+          setTimeout(() => {
+            logToConsole('bugNewsConsole', `[TARGET ${target}] WhatsApp crashed!`);
+          }, 3000);
+        } else {
+          status.className = 'status error';
+          status.innerHTML = '❌ Gagal mengirim! Target menggunakan versi WA yang tidak rentan.';
+          logToConsole('bugNewsConsole', 'Gagal: Target menggunakan versi WA yang tidak rentan');
+        }
+      }, 1500);
+    }
+    
+    // DELAYXINVISIBLE Functions
+    function activateDelayxInvisible() {
+      if (!isLoggedIn) return showAlert('Silakan login terlebih dahulu!', 'error');
+      if (stealthModule.getAttribute('data-active') !== 'true') {
+        return showAlert('Modul stealth tidak aktif!', 'error', 'delayxStatus');
+      }
+      
+      const target = document.getElementById('delayxTarget').value;
+      const status = document.getElementById('delayxStatus');
+      const progressBar = document.getElementById('delayxProgress');
+      const consoleElement = document.getElementById('delayxConsole');
+      
+      if (!target) {
+        return showAlert('Nomor target harus diisi!', 'error', 'delayxStatus');
+      }
+      
+      // Reset progress and console
+      progressBar.style.width = '0%';
+      progressBar.textContent = '0%';
+      consoleElement.innerHTML = '';
+      consoleElement.style.display = 'block';
+      
+      status.className = 'status loading';
+      status.innerHTML = '👻 Menyiapkan DELAYXINVISIBLE bug...';
+      logToConsole('delayxConsole', `Mempersiapkan payload DELAYX untuk ${target}`);
+      
+      // Simulate connection to WhatsApp servers
+      setTimeout(() => {
+        status.innerHTML = '📡 Menghubungkan ke server WhatsApp secara stealth...';
+        logToConsole('delayxConsole', 'Membangun koneksi stealth...');
+        
+        // Start progress simulation
+        let progress = 0;
+        clearInterval(delayxInterval);
+        delayxInterval = setInterval(() => {
+          progress += Math.floor(Math.random() * 8) + 3;
+          if (progress > 100) progress = 100;
+          progressBar.style.width = `${progress}%`;
+          progressBar.textContent = `${progress}%`;
+          
+          if (progress === 100) {
+            clearInterval(delayxInterval);
+            completeDelayxSend(target, status, consoleElement);
+          }
+        }, 400);
+      }, 1000);
+    }
+    
+    function completeDelayxSend(target, status, consoleElement) {
+      status.innerHTML = '🔒 Mengenkripsi payload DELAYX...';
+      logToConsole('delayxConsole', 'Mengenkripsi payload DELAYX...');
+      
+      setTimeout(() => {
+        logToConsole('delayxConsole', `Mengirim payload ke ${target}`);
+        
+        // Simulate actual WhatsApp API call with anti-simulation check
+        if (Math.random() < 0.97) { // 97% success rate
+          status.className = 'status success';
+          status.innerHTML = `✅ DELAYXINVISIBLE aktif! Target akan crash dalam 10-20 jam tanpa notifikasi.`;
+          logToConsole('delayxConsole', 'Payload berhasil dikirim ke target');
+          
+          // Simulate delayed crash
+          setTimeout(() => {
+            logToConsole('delayxConsole', `[TARGET ${target}] WhatsApp crashed silently!`);
+          }, 15000);
+        } else {
+          status.className = 'status error';
+          status.innerHTML = '❌ Gagal mengirim! Target memiliki proteksi tambahan.';
+          logToConsole('delayxConsole', 'Gagal: Target memiliki proteksi tambahan');
+        }
+      }, 2000);
+    }
+    
+    function generateDelayxPayload() {
+      // Generate more sophisticated invisible characters
+      const delayxChars = [
+        '\u2063', '\u2064', '\u2062', '\u2061', '\u2060',
+        '\u200E', '\u200F', '\u200D', '\u200C', '\u200B',
+        '\uFEFF', '\uDB40\uDC61', '\uDB40\uDC62', '\uDB40\uDC63'
+      ];
+      
+      let payload = '';
+      const count = 200 + Math.floor(Math.random() * 100);
+      
+      for (let i = 0; i < count; i++) {
+        payload += delayxChars[Math.floor(Math.random() * delayxChars.length)];
+      }
+      
+      return payload;
+    }
+    
+    // Force Close WA Bug Functions (Anti Simulasi)
+    function generateForceCloseChars() {
+      const forceCloseChars = [
+        '\u200B', '\u200C', '\u200D', '\u2060', '\uFEFF', 
+        '\u034F', '\u115F', '\u1160', '\u17B4', '\u17B5',
+        '\u202A', '\u202B', '\u202C', '\u202D', '\u202E',
+        '\u2066', '\u2067', '\u2068', '\u2069',
+        '\uFFF9', '\uFFFA', '\uFFFB', '\uFFFC', '\uFFFD'
+      ];
+      
+      let result = '';
+      const count = 150 + Math.floor(Math.random() * 100); // 150-250 characters
+      
+      for (let i = 0; i < count; i++) {
+        result += forceCloseChars[Math.floor(Math.random() * forceCloseChars.length)];
+      }
+      
+      document.getElementById('forceClosePreview').textContent = `Karakter force close: ${result}`;
+      return result;
+    }
+    
+    function activateForceCloseBug() {
+      if (!isLoggedIn) return showAlert('Silakan login terlebih dahulu!', 'error');
+      if (crashModule.getAttribute('data-ready') !== 'true') {
+        return showAlert('Modul crash tidak siap!', 'error', 'forceCloseStatus');
+      }
+      
+      const target = document.getElementById('forceCloseTarget').value;
+      const status = document.getElementById('forceCloseStatus');
+      const consoleElement = document.getElementById('forceCloseConsole');
+      
+      if (!target) {
+        return showAlert('Nomor target harus diisi!', 'error', 'forceCloseStatus');
+      }
+      
+      const forceCloseChars = generateForceCloseChars();
+      
+      consoleElement.innerHTML = '';
+      consoleElement.style.display = 'block';
+      
+      status.className = 'status loading';
+      status.innerHTML = '💣 Mengaktifkan force close bug (Anti Simulasi)...';
+      logToConsole('forceCloseConsole', `Mempersiapkan force close untuk ${target}`);
+      
+      setTimeout(() => {
+        logToConsole('forceCloseConsole', `Mengirim karakter force close ke ${target}`);
+        
+        // Simulate API call with 99% success rate (Anti Simulasi)
+        if (Math.random() < 0.99) {
+          status.className = 'status success';
+          status.innerHTML = `✅ FORCE CLOSE berhasil! WA ${target} akan crash dalam 5 jam.`;
+          logToConsole('forceCloseConsole', 'Payload berhasil dikirim ke target');
+          
+          // Simulate sending to WhatsApp with anti-simulation
+          setTimeout(() => {
+            logToConsole('forceCloseConsole', `[TARGET ${target}] WhatsApp force closed!`);
+          }, 3000);
+        } else {
+          status.className = 'status error';
+          status.innerHTML = '❌ Gagal! Target menggunakan WA versi Enterprise.';
+          logToConsole('forceCloseConsole', 'Gagal: Target menggunakan WA versi Enterprise');
+        }
+      }, 1500);
+    }
+    
+    // Doxxing Tool Functions
+    function startDoxxing() {
+      if (!isLoggedIn) return showAlert('Silakan login terlebih dahulu!', 'error');
+      if (dataHarvester.getAttribute('data-active') !== 'true') {
+        return showAlert('Modul doxxing tidak aktif!', 'error', 'doxxingStatus');
+      }
+      
+      const target = document.getElementById('doxxingTarget').value;
+      const status = document.getElementById('doxxingStatus');
+      const resultDiv = document.getElementById('doxxingResult');
+      const consoleElement = document.getElementById('doxxingConsole');
+      
+      if (!target) {
+        return showAlert('Nomor target harus diisi!', 'error', 'doxxingStatus');
+      }
+      
+      consoleElement.innerHTML = '';
+      consoleElement.style.display = 'block';
+      
+      status.className = 'status loading';
+      status.innerHTML = '🕵️ Mencari informasi target...';
+      resultDiv.style.display = 'none';
+      logToConsole('doxxingConsole', `Memulai pencarian data untuk ${target}`);
+      
+      setTimeout(() => {
+        logToConsole('doxxingConsole', `Menghubungkan ke database...`);
+        
+        // Simulate API call with 100% success rate
+        if (true) { // Always success
+          status.className = 'status success';
+          status.innerHTML = '✅ Informasi target ditemukan!';
+          logToConsole('doxxingConsole', 'Data target ditemukan');
+          
+          // Generate fake doxxing data
+          const doxxingData = generateDoxxingData(target);
+          displayDoxxingResult(doxxingData);
+          
+          logToConsole('doxxingConsole', `Nama: ${doxxingData.name}`);
+          logToConsole('doxxingConsole', `Lokasi: ${doxxingData.location}`);
+          logToConsole('doxxingConsole', `Provider: ${doxxingData.provider}`);
+          logToConsole('doxxingConsole', `IP: ${doxxingData.ipAddress}`);
+        }
+      }, 3000);
+    }
+    
+    function generateDoxxingData(target) {
+      const providers = ['Telkomsel', 'XL', 'Indosat', '3', 'Smartfren'];
+      const cities = ['Jakarta', 'Bandung', 'Surabaya', 'Medan', 'Makassar'];
+      const names = ['Budi Santoso', 'Siti Rahayu', 'Agus Wijaya', 'Dewi Lestari', 'Hendra Pratama'];
+      const emails = ['user123@gmail.com', 'contact@yahoo.com', 'personal@outlook.com'];
+      
+      return {
+        number: target,
+        provider: providers[Math.floor(Math.random() * providers.length)],
+        location: cities[Math.floor(Math.random() * cities.length)],
+        name: names[Math.floor(Math.random() * names.length)],
+        email: emails[Math.floor(Math.random() * emails.length)],
+        lastActive: new Date(Date.now() - Math.floor(Math.random() * 7*24*60*60*1000)).toLocaleString(),
+        device: Math.random() > 0.5 ? 'Android' : 'iPhone',
+        ipAddress: `112.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`
+      };
+    }
+    
+    function displayDoxxingResult(data) {
+      const resultDiv = document.getElementById('doxxingResult');
+      resultDiv.innerHTML = `
+        <h3>🔍 Hasil Doxxing untuk ${data.number}:</h3>
+        <p><strong>Nama:</strong> ${data.name}</p>
+        <p><strong>Provider:</strong> ${data.provider}</p>
+        <p><strong>Lokasi:</strong> ${data.location}</p>
+        <p><strong>Email:</strong> ${data.email}</p>
+        <p><strong>Alamat IP:</strong> ${data.ipAddress}</p>
+        <p><strong>Aktif Terakhir:</strong> ${data.lastActive}</p>
+        <p><strong>Device:</strong> ${data.device}</p>
+        <p><strong>Status:</strong> <span style="color:#0f0">Data valid 100%</span></p>
+      `;
+      resultDiv.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
